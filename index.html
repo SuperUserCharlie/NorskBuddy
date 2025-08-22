@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NorskBuddy — Learn Norwegian</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🇳🇴 NorskBuddy</h1>
+    <div class="level-pill" id="levelPill" aria-live="polite" title="Your current CEFR estimate">Level: A1</div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Main sections">
+    <button role="tab" aria-selected="true" class="tab active" data-tab="learn">Learn</button>
+    <button role="tab" aria-selected="false" class="tab" data-tab="games">Games</button>
+    <button role="tab" aria-selected="false" class="tab" data-tab="review">Review</button>
+    <button role="tab" aria-selected="false" class="tab" data-tab="profile">Profile</button>
+  </nav>
+
+  <main>
+    <section id="learn" class="panel active" role="tabpanel">
+      <h2>Daily Lesson</h2>
+      <p class="muted">Your lesson mixes words/phrases you’re ready for based on your performance.</p>
+      <div id="lessonContainer" class="card"></div>
+      <div class="actions">
+        <button id="btnPrev" class="ghost">◀ Previous</button>
+        <button id="btnNext" class="primary">Next ▶</button>
+      </div>
+    </section>
+
+    <section id="games" class="panel" role="tabpanel">
+      <h2>Mini‑Games</h2>
+      <div class="game-grid">
+        <button class="game-tile" data-game="flashcards">
+          <h3>Flashcards</h3><p>Flip & grade your recall</p>
+        </button>
+        <button class="game-tile" data-game="multipleChoice">
+          <h3>Quiz</h3><p>Pick the right meaning</p>
+        </button>
+        <button class="game-tile" data-game="typing">
+          <h3>Type It</h3><p>Type the translation</p>
+        </button>
+        <button class="game-tile" data-game="listening">
+          <h3>Listening</h3><p>Hear Norwegian → choose</p>
+        </button>
+      </div>
+      <div id="gameContainer" class="card"></div>
+    </section>
+
+    <section id="review" class="panel" role="tabpanel">
+      <h2>Spaced‑Repetition Review</h2>
+      <p class="muted">These items are due for review using a simplified SM‑2 scheduler.</p>
+      <div id="reviewContainer" class="card"></div>
+    </section>
+
+    <section id="profile" class="panel" role="tabpanel">
+      <h2>Your Profile</h2>
+      <div class="profile-grid">
+        <div class="card">
+          <h3>Stats</h3>
+          <ul id="statsList" class="stats"></ul>
+        </div>
+        <div class="card">
+          <h3>Add a custom word</h3>
+          <form id="addForm">
+            <label>Norwegian
+              <input type="text" id="inNo" placeholder="f.eks. 'bli'"/>
+            </label>
+            <label>English
+              <input type="text" id="inEn" placeholder="e.g. 'become'"/>
+            </label>
+            <label>Category
+              <select id="inCat">
+                <option value="vocab">Vocabulary</option>
+                <option value="phrase">Phrase</option>
+                <option value="grammar">Grammar</option>
+              </select>
+            </label>
+            <button class="primary" type="submit">Add</button>
+          </form>
+          <p class="muted small">Your data stays on this device (localStorage).</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Export / Import</h3>
+        <div class="actions">
+          <button id="btnExport" class="ghost">Export progress</button>
+          <label class="file-label">
+            Import <input type="file" id="importFile" accept="application/json"/>
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span id="ttsStatus" class="muted small">TTS: <em>checking…</em></span>
+  </footer>
+
+  <template id="tplFlashcard">
+    <div class="flashcard">
+      <div class="front"></div>
+      <div class="back"></div>
+    </div>
+    <div class="grade-row">
+      <button data-q="0" class="ghost">Again</button>
+      <button data-q="3" class="ghost">Hard</button>
+      <button data-q="4" class="primary">Good</button>
+      <button data-q="5" class="primary strong">Easy</button>
+    </div>
+  </template>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
